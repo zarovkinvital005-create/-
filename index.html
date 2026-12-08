@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VitalHealth</title>
-<meta name="claude:search" content="Одностраничный сайт сервиса VitalHealth: онлайн-приём у врача и ИИ-куратор, который хранит историю здоровья. Посетитель видит, какие причины мешают идти к врачу и как сервис их решает, цену и ответы на вопросы, и записывается в лист ожидания. Сначала на весь экран идёт ролик: девушка болеет и берёт телефон, затем появляется заголовок и телефон с перепиской куратора и врача. Мятно-голубой лендинг.">
+<meta name="claude:search" content="Одностраничный сайт сервиса VitalHealth: онлайн-приём у врача и ИИ-куратор, который хранит историю здоровья. Посетитель видит, какие причины мешают идти к врачу и как сервис их решает, цену и ответы на вопросы, и записывается в лист ожидания. Сначала на весь экран идёт ролик: девушка болеет и берёт телефон, заголовок виден сразу поверх видео, затем появляется телефон с перепиской куратора и врача. Мятно-голубой лендинг.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -47,20 +47,24 @@ nav .links a:hover{color:var(--ink)}
 
 <style>
 .hero{position:relative;overflow:hidden;min-height:calc(100svh - 70px);display:grid;align-items:center;background:linear-gradient(160deg,var(--mintL),var(--blueL));padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:2;transition:opacity 1s ease,transform 1.4s ease}
-.hero .skip{position:absolute;right:max(5vw,16px);bottom:24px;z-index:3;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:rgba(255,255,255,.85);color:#1E3A4C;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .4s}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:1;transition:opacity 1s ease,transform 1.4s ease}
+.hero .skip{position:absolute;right:max(5vw,16px);bottom:24px;z-index:4;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:rgba(255,255,255,.85);color:#1E3A4C;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:opacity .4s}
 .hero.done .bg{opacity:0;transform:scale(1.08);pointer-events:none}
 .hero.done .skip{opacity:0;pointer-events:none}
-.hgrid{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(14,32,44,.78) 0,rgba(14,32,44,.45) 42%,rgba(14,32,44,0) 68%);transition:opacity 1s ease;pointer-events:none}
+.hero.done .shade{opacity:0}
+.hgrid{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,62px);font-weight:800}
 .hero .sub{margin-top:18px;font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:30em}
 .hero .cta{margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .hero .note{font-size:15px;color:var(--mute)}
 .hero .replay{margin-top:22px;background:none;border:0;padding:8px 0;color:var(--mintD);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
-.txt,.phone{opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.txt{transform:translateX(-40px)}
+.phone{opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.hero h1,.hero .sub,.hero .note{transition:color .8s ease}
+.hero:not(.done) h1{color:#fff}
+.hero:not(.done) .sub,.hero:not(.done) .note{color:rgba(255,255,255,.9)}
+.hero:not(.done) .replay{visibility:hidden}
 .phone{transform:translateX(60px) rotate(4deg)}
-.hero.done .txt{opacity:1;transform:none;transition-delay:.4s}
 .hero.done .phone{opacity:1;transform:none;transition-delay:.6s}
 .phone{width:min(340px,100%);margin:0 auto;background:linear-gradient(145deg,#fbfaf8,#e9e4df);border:2px solid #e3d3c6;border-radius:48px;padding:12px;box-shadow:0 40px 70px -30px rgba(30,58,76,.5)}
 .screen{background:#f6fbfd;border-radius:36px;overflow:hidden;color:#1E3A4C;font-size:14px;height:600px;display:flex;flex-direction:column}
@@ -86,10 +90,11 @@ nav .links a:hover{color:var(--ink)}
 .inp{margin:0 10px 14px;padding:11px 14px;border-radius:20px;background:#fff;border:1px solid #d5e3ea;color:#9ab;font-size:13px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-3px);opacity:1}}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.screen{height:520px}.hero .bg{object-position:50% 50%}}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.screen{height:520px}.hero .bg{object-position:50% 60%}.shade{background:linear-gradient(180deg,rgba(14,32,44,.8) 0,rgba(14,32,44,.5) 40%,rgba(14,32,44,0) 70%)}}
 </style>
 <section class="hero" id="top">
   <video class="bg" id="intro" src="intro.mp4" poster="poster.jpg" muted playsinline autoplay preload="auto" aria-label="Девушка заболела и берёт телефон, чтобы написать куратору VitalHealth"></video>
+  <div class="shade"></div>
   <button class="skip" id="skip" type="button">Пропустить</button>
   <div class="wrap hgrid">
     <div class="txt">
