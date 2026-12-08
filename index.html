@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VitalHealth</title>
-<meta name="claude:search" content="Одностраничный сайт сервиса VitalHealth: онлайн-приём у врача и ИИ-куратор, который хранит историю здоровья. Посетитель видит боли людей из опроса, данные, решение, цену и вопросы, и записывается в лист ожидания. Мятно-голубой лендинг с роликом: девушка болеет, берёт телефон и переписывается с куратором и врачом.">
+<meta name="claude:search" content="Одностраничный сайт сервиса VitalHealth: онлайн-приём у врача и ИИ-куратор, который хранит историю здоровья. Посетитель видит, какие причины мешают идти к врачу и как сервис их решает, цену и ответы на вопросы, и записывается в лист ожидания. Мятно-голубой лендинг с роликом: девушка болеет, берёт телефон и переписывается с куратором и врачом.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav>
   <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z" fill="#fff"/></svg></i>VitalHealth</a>
-  <div class="links"><a href="#pain">Боли</a><a href="#solve">Решение</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></div>
+  <div class="links"><a href="#pain">Зачем</a><a href="#how">Как работает</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></div>
 </nav>
 
 <style>
@@ -75,11 +75,11 @@ nav .links a:hover{color:var(--ink)}
 <section class="hero band" id="top">
   <div class="wrap hgrid">
     <div>
-      <h1>Твой врач онлайн, который помнит всю историю</h1>
-      <p class="sub">Не трать 2 часа на очередь и не гадай с нейросетью. Врач ответит онлайн, а ИИ-куратор запомнит всю твою историю.</p>
+      <h1>Заболел? Врач ответит, пока ты в кровати</h1>
+      <p class="sub">Без очереди, записи на неделю вперёд и гаданий с нейросетью. Врач клиники онлайн, а ИИ-куратор помнит всю твою историю.</p>
       <div class="cta">
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScSOcyp9Jw3OGT5CMW-k5i2GqTb7C9MyXF8pRnkagTYVr6e2A/viewform" target="_blank" rel="noopener">Записаться в лист ожидания</a>
-        <span class="note">8 из 12 опрошенных откладывают поход к врачу</span>
+        <span class="note">299 ₽ в месяц вместо 1 531 ₽ за приём</span>
       </div>
     </div>
     <div class="vid"><video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Девушка заболела, берёт телефон и пишет куратору VitalHealth"></video></div>
@@ -87,90 +87,26 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-.pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
-.pain{border:1px solid var(--line);border-radius:20px;padding:22px 24px;background:var(--card);display:flex;flex-direction:column;gap:10px}
-.pain .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pain h3{margin:0;font-size:20px;letter-spacing:-.01em}
-.pain .n{font-size:14px;font-weight:700;color:var(--mintD);white-space:nowrap}
-.pain q{font-size:17px;color:var(--ink);quotes:"«" "»";border-left:3px solid var(--blue);padding-left:12px}
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.pc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.pc .bad{padding:20px 22px 16px;color:var(--mute);font-size:16px;border-bottom:1px dashed var(--line)}
+.pc .bad b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
+.pc .good{padding:16px 22px 22px;background:var(--mintL);flex:1;font-size:16px}
+.pc .good b{display:block;color:var(--mintD);font-size:17px;margin-bottom:4px}
 .lead{margin-top:12px;color:var(--mute);font-size:18px;max-width:36em}
-.src{margin-top:18px;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.pains{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pp{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="pain">
   <div class="wrap">
-    <h2>Знакомо?</h2>
-    <p class="lead">Мы спросили людей, почему они откладывают поход к врачу. Вот их слова.</p>
-    <div class="pains">
-      <div class="pain"><div class="t"><h3>«Само пройдёт»</h3><span class="n">5 из 12</span></div><q>Подумал, что само пройдёт, и решил не идти, но в итоге стало хуже</q></div>
-      <div class="pain"><div class="t"><h3>Очереди и запись</h3><span class="n">4 из 12</span></div><q>Не дай бог там просидишь несколько часов впустую</q></div>
-      <div class="pain"><div class="t"><h3>Нет времени</h3><span class="n">4 из 12</span></div><q>Расписание не позволило пойти сразу, пошёл на следующей неделе</q></div>
-      <div class="pain"><div class="t"><h3>Дорого</h3><span class="n">платно = 1 531 ₽</span></div><q>Если бесплатно, то очереди, если платно, то дорого</q></div>
-    </div>
-    <p class="src">Опрос VitalHealth, 12 человек, декабрь 2026. Цитаты без изменений смысла</p>
-  </div>
-</section>
-
-<style>
-.data{background:var(--blueL)}
-.dgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:start}
-.rows{display:flex;flex-direction:column;gap:18px}
-.row .lb{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin-bottom:6px}
-.row .lb b{font-size:22px;letter-spacing:-.02em;white-space:nowrap}
-.track{height:12px;border-radius:6px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.fill{height:100%;border-radius:6px;background:var(--mint);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.row:nth-child(even) .fill{background:var(--blue)}
-.mkt{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px}
-.mkt div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.mkt b{display:block;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
-.mkt span{font-size:14px;color:var(--mute)}
-@media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band data" id="data">
-  <div class="wrap dgrid">
-    <div>
-      <h2>Проблема не в людях, а в том, как устроен поход к врачу</h2>
-      <p class="lead">Люди не против лечиться. Им мешают очередь, время и цена, поэтому вопрос сначала уходит нейросети.</p>
-      <div class="mkt">
-        <div><b>35%</b><span>россиян лечатся сами</span></div>
-        <div><b>1 531 ₽</b><span>средний первичный приём</span></div>
-        <div><b>300 млн</b><span>в неделю спрашивают ChatGPT о здоровье</span></div>
-      </div>
-      <p class="src">ВЦИОМ 2025, SYNOPSIS 2026, OpenAI 2026</p>
-    </div>
-    <div class="rows" id="rows">
-      <div class="row"><div class="lb"><span>Откладывали поход к врачу</span><b>8 из 12</b></div><div class="track"><div class="fill" data-w="67"></div></div></div>
-      <div class="row"><div class="lb"><span>Тратят на поход больше часа</span><b>10 из 12</b></div><div class="track"><div class="fill" data-w="83"></div></div></div>
-      <div class="row"><div class="lb"><span>Спрашивали о здоровье нейросеть или интернет</span><b>10 из 12</b></div><div class="track"><div class="fill" data-w="83"></div></div></div>
-      <div class="row"><div class="lb"><span>Готовы платить от 300 ₽ в месяц</span><b>9 из 12</b></div><div class="track"><div class="fill" data-w="75"></div></div></div>
-      <div class="row"><div class="lb"><span>Оценили сервис на 4–5 из 5</span><b>6 из 12</b></div><div class="track"><div class="fill" data-w="50"></div></div></div>
-      <p class="src">Опрос VitalHealth, 12 человек, декабрь 2026</p>
-    </div>
-  </div>
-</section>
-
-<style>
-.swap{margin-top:30px;border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.sr{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;border-top:1px solid var(--line)}
-.sr:first-child{border-top:0}
-.sr>div{padding:18px 22px}
-.sr .was{color:var(--mute)}
-.sr .now{background:var(--mintL);font-weight:600;height:100%;display:flex;align-items:center}
-.sr .ar{text-align:center;color:var(--mint);font-weight:800;font-size:20px;padding:0}
-.sh{font-size:14px;font-weight:700;color:var(--mute);background:var(--bg)}
-.sh .now{background:var(--mintL);color:var(--mintD)}
-@media(max-width:600px){.sr{grid-template-columns:minmax(0,1fr)}.sr .ar{display:none}.sr .was{padding-bottom:4px}.sr .now{background:var(--mintL)}.sh{display:none}}
-</style>
-<section class="band" id="solve">
-  <div class="wrap">
-    <h2>Что меняет VitalHealth</h2>
-    <div class="swap">
-      <div class="sr sh"><div class="was">Сейчас</div><div class="ar"></div><div class="now">С VitalHealth</div></div>
-      <div class="sr"><div class="was">1–2 часа на дорогу и очередь</div><div class="ar">→</div><div class="now">Врач онлайн, из дома или с работы</div></div>
-      <div class="sr"><div class="was">«Само пройдёт», а потом хуже</div><div class="ar">→</div><div class="now">Куратор подскажет, когда пора к врачу</div></div>
-      <div class="sr"><div class="was">Нейросеть отвечает наугад</div><div class="ar">→</div><div class="now">Отвечает врач, который видит всю историю</div></div>
-      <div class="sr"><div class="was">1 531 ₽ за один приём</div><div class="ar">→</div><div class="now">299 ₽ в месяц за куратора и вопросы врачу</div></div>
-      <div class="sr"><div class="was">Каждому врачу рассказываешь всё заново</div><div class="ar">→</div><div class="now">Сводка для очного приёма уже готова</div></div>
+    <h2>Почему к врачу не идут и что мы с этим делаем</h2>
+    <div class="pp">
+      <div class="pc"><div class="bad"><b>«Само пройдёт»</b>Ждёшь пару дней, а становится только хуже</div><div class="good"><b>Спроси сразу</b>Напиши куратору, и врач скажет, можно ли переждать или пора лечиться</div></div>
+      <div class="pc"><div class="bad"><b>Очереди и запись</b>Ближайшая запись через неделю, а в коридоре сидишь часами</div><div class="good"><b>Без записи и очереди</b>Врач клиники-партнёра отвечает онлайн, когда тебе плохо, а не через неделю</div></div>
+      <div class="pc"><div class="bad"><b>Нет времени</b>Учёба и работа, полдня на поликлинику просто некуда вставить</div><div class="good"><b>Из кровати или между парами</b>Не нужно никуда ехать: консультация в телефоне</div></div>
+      <div class="pc"><div class="bad"><b>Дорого</b>Бесплатно — очереди, платно — полторы тысячи за приём</div><div class="good"><b>299 ₽ в месяц</b>Куратор и вопросы врачу дешевле одного платного приёма</div></div>
+      <div class="pc"><div class="bad"><b>Гуглишь и спрашиваешь нейросеть</b>Ответы наугад, никто не знает, что с тобой было раньше</div><div class="good"><b>Отвечает живой врач</b>Он видит всю твою историю, а не один вопрос</div></div>
+      <div class="pc"><div class="bad"><b>Каждый раз всё заново</b>Новому врачу снова рассказываешь, что болело и какие анализы сдавал</div><div class="good"><b>История в одном месте</b>Куратор собирает сводку, и очный врач сразу видит всю картину</div></div>
     </div>
   </div>
 </section>
@@ -214,7 +150,7 @@ nav .links a:hover{color:var(--ink)}
       <div class="plan main"><h3>Подписка</h3><div class="p">299 ₽ <small>в месяц</small></div><ul><li>ИИ-куратор 24/7</li><li>Вопросы врачу в чате</li><li>Сводка для очного приёма</li></ul><p class="anchor">В 5 раз дешевле одного платного приёма</p></div>
       <div class="plan"><h3>Разовый онлайн-приём</h3><div class="p">от 990 ₽</div><ul><li>Видеосвязь с терапевтом</li><li>Назначения и направления</li><li>История сохраняется</li></ul></div>
     </div>
-    <p class="src">Цены предварительные. 9 из 12 опрошенных готовы платить от 300 ₽ в месяц</p>
+    <p class="src">Цены предварительные</p>
   </div>
 </section>
 
@@ -257,13 +193,5 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 </section>
 <footer><span>VitalHealth · 2026</span><span>Студенческий проект, РЭУ им. Г. В. Плеханова</span></footer>
 
-<script>
-{
-const fills=document.querySelectorAll('.fill');
-const go=()=>fills.forEach(f=>f.style.width=f.dataset.w+'%');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){go();io.disconnect()}},{threshold:.3});io.observe(document.getElementById('rows'))}else go();
-setTimeout(go,4000);
-}
-</script>
 </body>
 </html>
