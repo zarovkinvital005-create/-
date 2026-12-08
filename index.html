@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VitalHealth</title>
-<meta name="claude:search" content="Одностраничный сайт сервиса VitalHealth: онлайн-приём у врача и ИИ-куратор, который хранит историю здоровья. Посетитель видит, какие причины мешают идти к врачу и как сервис их решает, цену и ответы на вопросы, и записывается в лист ожидания. Сначала на весь экран идёт ролик: девушка болеет и берёт телефон, заголовок виден сразу поверх видео, затем появляется телефон с перепиской куратора и врача. Мятно-голубой лендинг.">
+<meta name="claude:search" content="Одностраничный сайт сервиса VitalHealth: онлайн-приём у врача и ИИ-куратор, который хранит историю здоровья. Посетитель выбирает врача в плитках (терапевт, ЛОР, иммунолог и другие), видит, какие проблемы сервис убирает, цену и ответы на вопросы, и записывается в лист ожидания. Сначала на весь экран идёт ролик: девушка болеет и берёт телефон, заголовок виден сразу поверх видео, затем появляется телефон с перепиской куратора и врача. Мятно-голубой лендинг.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,7 +42,7 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav>
   <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z" fill="#fff"/></svg></i>VitalHealth</a>
-  <div class="links"><a href="#pain">Зачем</a><a href="#how">Как работает</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></div>
+  <div class="links"><a href="#svc">Врачи</a><a href="#how">Как работает</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></div>
 </nav>
 
 <style>
@@ -99,7 +99,7 @@ nav .links a:hover{color:var(--ink)}
   <div class="wrap hgrid">
     <div class="txt">
       <h1>Заболел? Врач ответит, пока ты в кровати</h1>
-      <p class="sub">Без очереди, записи на неделю вперёд и гаданий с нейросетью. Врач клиники онлайн, а ИИ-куратор помнит всю твою историю.</p>
+      <p class="sub">Врач онлайн без очереди. ИИ-куратор помнит всю твою историю.</p>
       <div class="cta">
         <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScSOcyp9Jw3OGT5CMW-k5i2GqTb7C9MyXF8pRnkagTYVr6e2A/viewform" target="_blank" rel="noopener">Записаться в лист ожидания</a>
         <span class="note">299 ₽ в месяц вместо 1 531 ₽ за приём</span>
@@ -126,26 +126,48 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
-.pc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
-.pc .bad{padding:20px 22px 16px;color:var(--mute);font-size:16px;border-bottom:1px dashed var(--line)}
-.pc .bad b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.01em;margin-bottom:4px}
-.pc .good{padding:16px 22px 22px;background:var(--mintL);flex:1;font-size:16px}
-.pc .good b{display:block;color:var(--mintD);font-size:17px;margin-bottom:4px}
-.lead{margin-top:12px;color:var(--mute);font-size:18px;max-width:36em}
+.svc h2{margin-bottom:26px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:20px;border-radius:20px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--mint);box-shadow:0 18px 30px -20px rgba(30,58,76,.45)}
+.tile:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tile .ti{width:46px;height:46px;border-radius:14px;background:var(--mintL);display:grid;place-items:center}
+.tile b{font-size:18px;letter-spacing:-.01em;line-height:1.25}
+.tile small{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+.tile small i{font-style:normal;color:var(--mintD);font-weight:700;font-size:18px}
+.tile.main{grid-column:span 2;background:var(--mint);border-color:var(--mint);color:#fff}
+.tile.main .ti{background:rgba(255,255,255,.2)}
+.tile.main small,.tile.main small i{color:#eafaf5}
+.tile.main b{font-size:24px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band svc" id="svc">
+  <div class="wrap">
+    <h2>Чем помочь?</h2>
+    <div class="tiles" id="tiles"></div>
+  </div>
+</section>
+
+<style>
+.pp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.pc{display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.pc s{color:var(--mute);text-decoration-color:var(--blue);font-size:16px}
+.pc span{color:var(--mint);font-weight:800}
+.pc b{color:var(--ink);font-size:17px}
+.pain2{background:var(--blueL)}
 @media(max-width:900px){.pp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.pp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="pain">
+<section class="band pain2" id="pain">
   <div class="wrap">
-    <h2>Почему к врачу не идут и что мы с этим делаем</h2>
+    <h2>Больше никаких</h2>
     <div class="pp">
-      <div class="pc"><div class="bad"><b>«Само пройдёт»</b>Ждёшь пару дней, а становится только хуже</div><div class="good"><b>Спроси сразу</b>Напиши куратору, и врач скажет, можно ли переждать или пора лечиться</div></div>
-      <div class="pc"><div class="bad"><b>Очереди и запись</b>Ближайшая запись через неделю, а в коридоре сидишь часами</div><div class="good"><b>Без записи и очереди</b>Врач клиники-партнёра отвечает онлайн, когда тебе плохо, а не через неделю</div></div>
-      <div class="pc"><div class="bad"><b>Нет времени</b>Учёба и работа, полдня на поликлинику просто некуда вставить</div><div class="good"><b>Из кровати или между парами</b>Не нужно никуда ехать: консультация в телефоне</div></div>
-      <div class="pc"><div class="bad"><b>Дорого</b>Бесплатно — очереди, платно — полторы тысячи за приём</div><div class="good"><b>299 ₽ в месяц</b>Куратор и вопросы врачу дешевле одного платного приёма</div></div>
-      <div class="pc"><div class="bad"><b>Гуглишь и спрашиваешь нейросеть</b>Ответы наугад, никто не знает, что с тобой было раньше</div><div class="good"><b>Отвечает живой врач</b>Он видит всю твою историю, а не один вопрос</div></div>
-      <div class="pc"><div class="bad"><b>Каждый раз всё заново</b>Новому врачу снова рассказываешь, что болело и какие анализы сдавал</div><div class="good"><b>История в одном месте</b>Куратор собирает сводку, и очный врач сразу видит всю картину</div></div>
+      <div class="pc"><s>«Само пройдёт»</s><span>→</span><b>Спроси сразу</b></div>
+      <div class="pc"><s>Очереди</s><span>→</span><b>Без записи</b></div>
+      <div class="pc"><s>Нет времени</s><span>→</span><b>Из кровати</b></div>
+      <div class="pc"><s>Дорого</s><span>→</span><b>299 ₽ в месяц</b></div>
+      <div class="pc"><s>Гадать с ИИ</s><span>→</span><b>Живой врач</b></div>
+      <div class="pc"><s>Всё заново</s><span>→</span><b>Одна история</b></div>
     </div>
   </div>
 </section>
@@ -251,6 +273,30 @@ if(reduce){done()}else{
 }
 document.getElementById('skip').addEventListener('click',done);
 document.getElementById('replay').addEventListener('click',()=>{fin=false;timers.forEach(clearTimeout);hero.classList.remove('done');window.scrollTo({top:0,behavior:'smooth'});try{v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(done)}catch(e){done()}setTimeout(done,9000)});
+}
+</script>
+<script>
+{
+const F='https://docs.google.com/forms/d/e/1FAIpQLScSOcyp9Jw3OGT5CMW-k5i2GqTb7C9MyXF8pRnkagTYVr6e2A/viewform';
+const ic={
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+steth:'<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>',
+ear:'<path d="M7 9a5 5 0 1 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 9a2 2 0 1 1 4 0"/>',
+shield:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+skin:'<circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="14" r="1"/><circle cx="15" cy="9" r="1"/>',
+heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+lab:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+ai:'<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M10 15h4"/>'};
+const T=[
+['main','chat','Консультация онлайн','Любой вопрос врачу'],
+['','steth','Терапевт','Записаться'],
+['','ear','ЛОР','Записаться'],
+['','shield','Иммунолог','Записаться'],
+['','skin','Дерматолог','Записаться'],
+['','lab','Расшифровка анализов','Загрузить фото'],
+['','ai','ИИ-куратор 24/7','Спросить']];
+const svg=(k,c)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+document.getElementById('tiles').innerHTML=T.map(([m,k,t,s])=>`<a class="tile ${m}" href="${F}" target="_blank" rel="noopener"><span class="ti">${svg(k,m?'#fff':'#2FB89A')}</span><span><b>${t}</b><small>${s}<i>→</i></small></span></a>`).join('');
 }
 </script>
 </body>
