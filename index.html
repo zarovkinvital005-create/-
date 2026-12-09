@@ -39,10 +39,15 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-
 nav .links{display:flex;gap:22px;flex-wrap:wrap}
 nav .links a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500}
 nav .links a:hover{color:var(--ink)}
+@media(max-width:700px){nav{flex-wrap:nowrap}nav .links{display:none}}
+.cabbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;border:2px solid var(--mint);background:transparent;color:var(--mintD);font:700 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.cabbtn:hover{background:var(--mint);color:#fff}
+.cabbtn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 </style>
 <nav>
   <a class="logo" href="#top"><i><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 1h4v5h5v4h-5v5H6v-5H1V6h5z" fill="#fff"/></svg></i>VitalHealth</a>
-  <div class="links"><a href="#svc">Врачи</a><a href="#how">Как работает</a><a href="#price">Цена</a><a href="#faq">Вопросы</a></div>
+  <div class="links"><a href="#svc">Врачи</a><a href="#how">Как работает</a><a href="#price">Цена</a><a href="#book">Медкнижка</a><a href="#faq">Вопросы</a></div>
+  <button class="cabbtn" id="cabopen" type="button" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Личный кабинет</button>
 </nav>
 
 <style>
@@ -190,6 +195,49 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
+.bk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bk p.lead{margin-top:14px;color:var(--mute);font-size:18px;max-width:28em}
+.bk ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.bk li{display:flex;gap:12px;align-items:center;font-weight:600}
+.bk li i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--mintL);display:grid;place-items:center}
+.mb{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(30,58,76,.12)}
+.mb .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mb .who{display:flex;align-items:center;gap:12px}
+.mb .av{width:44px;height:44px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;font-weight:800}
+.mb .who b{display:block;font-size:17px}.mb .who div span{font-size:14px;color:var(--mute)}
+.mb .tag{font-size:13px;font-weight:700;color:var(--mintD);background:var(--mintL);padding:5px 10px;border-radius:20px}
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);align-items:start}
+.tl time{font-weight:800;color:var(--mint);font-size:15px;line-height:1.3}
+.tl b{display:block;font-size:16px}.tl span{font-size:14px;color:var(--mute)}
+.mb .ex{margin-top:14px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="book">
+  <div class="wrap bk">
+    <div>
+      <h2>Личная медкнижка</h2>
+      <p class="lead">Вся история здоровья в одном месте. Не нужно вспоминать и пересказывать врачу, что было раньше.</p>
+      <ul>
+        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Все приёмы и рекомендации врачей</li>
+        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Анализы с расшифровкой от куратора</li>
+        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Лекарства и назначения под рукой</li>
+        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Любой врач видит историю и не начинает с нуля</li>
+      </ul>
+    </div>
+    <div class="mb" aria-label="Пример медкнижки">
+      <div class="top"><div class="who"><span class="av">А</span><div><b>Аня, 20 лет</b><span>Моя медкнижка</span></div></div><span class="tag">Пример</span></div>
+      <ul class="tl">
+        <li><time>12 ноя</time><div><b>Терапевт онлайн</b><span>Простуда. Рекомендации и больничный в чате</span></div></li>
+        <li><time>03 окт</time><div><b>Общий анализ крови</b><span>Всё в норме. Куратор расшифровал за минуту</span></div></li>
+        <li><time>15 сен</time><div><b>Лекарства</b><span>Что и когда принимать, напомнит куратор</span></div></li>
+      </ul>
+      <p class="ex">Так будет выглядеть твоя медкнижка в личном кабинете</p>
+    </div>
+  </div>
+</section>
+
+<style>
 .pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:32px}
 .plan{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--card)}
 .plan.main{border:2px solid var(--mint);background:var(--mintL)}
@@ -251,6 +299,38 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 </section>
 <footer><span>VitalHealth · 2026</span><span>Студенческий проект, РЭУ им. Г. В. Плеханова</span></footer>
 
+<style>
+dialog.cab{border:0;border-radius:24px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(14,32,44,.35)}
+dialog.cab::backdrop{background:rgba(14,32,44,.55)}
+.cab .in{padding:28px}
+.cab h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.cab .soon{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--mintD);background:var(--mintL);padding:5px 10px;border-radius:20px}
+.cab .cg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.cab .cc{padding:16px;border-radius:16px;background:var(--mintL)}
+.cab .cc:nth-child(2n){background:var(--blueL)}
+.cab .cc b{display:block;font-size:16px}.cab .cc span{font-size:14px;color:var(--mute)}
+.cab p.t{margin-top:18px;color:var(--mute);font-size:15px}
+.cab .acts{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+.cab .acts button{min-height:52px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+@media(max-width:480px){.cab .cg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<dialog class="cab" id="cab" aria-labelledby="cabt">
+  <div class="in">
+    <h3 id="cabt">Личный кабинет</h3>
+    <span class="soon">Скоро</span>
+    <div class="cg">
+      <div class="cc"><b>Медкнижка</b><span>Приёмы, анализы, назначения</span></div>
+      <div class="cc"><b>Мои приёмы</b><span>Запись и видеосвязь с врачом</span></div>
+      <div class="cc"><b>ИИ-куратор</b><span>Чат 24/7 с историей здоровья</span></div>
+      <div class="cc"><b>Подписка</b><span>299 ₽ в месяц</span></div>
+    </div>
+    <p class="t">Кабинет откроется вместе с запуском. Оставь контакт, и мы напишем, когда будет готов.</p>
+    <div class="acts">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScSOcyp9Jw3OGT5CMW-k5i2GqTb7C9MyXF8pRnkagTYVr6e2A/viewform" target="_blank" rel="noopener">Записаться в лист ожидания</a>
+      <button type="button" id="cabclose">Закрыть</button>
+    </div>
+  </div>
+</dialog>
 <script>
 {
 const hero=document.getElementById('top'),v=document.getElementById('intro'),items=[...document.querySelectorAll('#chat .it')];
@@ -293,6 +373,14 @@ const T=[
 ['','ai','ИИ-куратор 24/7','Спросить']];
 const svg=(k,c)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
 document.getElementById('tiles').innerHTML=T.map(([m,k,t,s])=>`<a class="tile ${m}" href="${F}" target="_blank" rel="noopener"><span class="ti">${svg(k,m?'#fff':'#2FB89A')}</span><span><b>${t}</b><small>${s}<i>→</i></small></span></a>`).join('');
+}
+</script>
+<script>
+{
+const d=document.getElementById('cab');
+document.getElementById('cabopen').addEventListener('click',()=>{if(d.showModal)d.showModal();else d.setAttribute('open','')});
+document.getElementById('cabclose').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
 }
 </script>
 </body>
