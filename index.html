@@ -174,18 +174,22 @@ nav .links a:hover{color:var(--ink)}
 .tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);align-items:start}
 .tl time{font-weight:800;color:var(--mint);font-size:15px;line-height:1.3}
 .tl b{display:block;font-size:16px}.tl span{font-size:14px;color:var(--mute)}
-.sp{position:relative;display:grid;grid-template-columns:1fr 1fr;perspective:1800px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(30,58,76,.35);overflow:hidden;animation:shin .35s cubic-bezier(.16,1,.3,1)}
-.sp .pg{padding:26px;min-width:0}
-.sp .pl{border-right:1px solid var(--line);display:flex;flex-direction:column;gap:10px;justify-content:center;background:linear-gradient(90deg,transparent 80%,rgba(30,58,76,.06))}
+.sp{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:400px;border-radius:6px 16px 16px 6px;background:var(--card);border:1px solid var(--line);border-left:10px solid var(--bc);box-shadow:0 30px 50px -24px rgba(30,58,76,.45);overflow:hidden;animation:spin .6s cubic-bezier(.16,1,.3,1)}
+.sp::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:36px;margin-left:-18px;background:linear-gradient(90deg,transparent,rgba(30,58,76,.09) 50%,transparent);pointer-events:none}
+@keyframes spin{from{opacity:0;transform:scale(.8) translateY(20px)}to{opacity:1;transform:none}}
+.sp .nav2{display:flex;gap:8px;margin-top:auto}.sp .nav2 button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.sh-frame.away{opacity:0;pointer-events:none;transition:opacity .2s}
+.sp .pg{padding:34px 34px;min-width:0}
+.sp .pl{display:flex;flex-direction:column;gap:10px;justify-content:center;background:linear-gradient(90deg,transparent 80%,rgba(30,58,76,.06))}
 .sp .pl .ic{width:48px;height:48px;border-radius:14px;background:var(--bc);color:var(--tc);display:grid;place-items:center}
-.sp .pl h3{margin:6px 0 0;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.sp .pl h3{margin:6px 0 0;font-size:34px;font-weight:800;letter-spacing:-.02em}
 .sp .pl p{margin:0;color:var(--mute);font-size:15px}
 .sp .pr .tl{margin-top:0}
-.sp .leaf{position:absolute;top:0;right:0;width:50%;height:100%;background:var(--bc);color:var(--tc);transform-origin:0 50%;animation:leaf .9s cubic-bezier(.65,0,.25,1) forwards;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;z-index:2;pointer-events:none}
+.sp .leaf{position:absolute;top:0;right:0;width:50%;height:100%;background:var(--bc);color:var(--tc);transform-origin:0 50%;animation:leaf 1s .1s cubic-bezier(.65,0,.25,1) forwards;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px;z-index:2;pointer-events:none}
 .sp .leaf::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(255,255,255,.1) 4%,rgba(0,0,0,0) 10%)}
 @keyframes leaf{from{transform:rotateY(0)}to{transform:rotateY(-180deg);opacity:0}}
 .sh-panel .back{margin-top:12px;background:none;border:0;color:var(--mintD);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
-@media (max-width:640px){.sp{grid-template-columns:1fr}.sp .pl{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;flex-wrap:wrap}.sp .leaf{width:100%}.sp .pl h3{font-size:22px;margin:0}}
+@media (max-width:640px){.sp{grid-template-columns:1fr;min-height:0}.sp::after{display:none}.sp .pg{padding:22px}.sp .pl{border-bottom:1px solid var(--line);flex-direction:row;align-items:center;flex-wrap:wrap}.sp .leaf{width:100%}.sp .pl h3{font-size:22px;margin:0}}
 @media (prefers-reduced-motion:reduce){.sp .leaf{display:none}.sp{animation:none}}
 .sh-panel{max-width:860px}
 .sh-panel .in{animation:shin .35s cubic-bezier(.16,1,.3,1)}
@@ -202,7 +206,7 @@ nav .links a:hover{color:var(--ink)}
     <h2>Личная медкнижка</h2>
     <p class="lead">Вся история здоровья на одной полке. Не нужно вспоминать и пересказывать врачу, что было раньше.</p>
     <div class="sh-frame" id="shf"><div class="sh-in" id="shin"><ul class="sh-ul" id="shul" aria-label="Медкнижка"></ul></div></div>
-    <p class="sh-cap">Нажми на книгу, чтобы открыть. Стрелки листают полку.</p>
+    <p class="sh-cap">Нажми на книгу, чтобы открыть её.</p>
     <div class="sh-panel" id="shpanel" aria-live="polite"></div>
   </div>
 </section>
@@ -426,7 +430,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 {
 const BOOKS=[{"id": "tests", "title": "Анализы", "color": "#2FB89A", "text": "#ffffff", "ic": "<path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3\"/>", "items": [["03 окт", "Общий анализ крови", "Всё в норме. Куратор расшифровал за минуту"], ["18 мар", "Витамин D", "Чуть ниже нормы, врач назначил курс"], ["10 янв", "Ферритин", "В норме"]]}, {"id": "ill", "title": "Болезни", "color": "#1E3A4C", "text": "#ffffff", "ic": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "items": [["ноя 2026", "ОРВИ", "5 дней, лечилась дома по рекомендациям врача"], ["фев 2026", "Ангина", "Антибиотик по назначению терапевта"], ["сен 2025", "Бронхит", "Контрольный приём через две недели"]]}, {"id": "visits", "title": "Приёмы", "color": "#4FA3D1", "text": "#ffffff", "ic": "<path d=\"M6 3v6a4 4 0 0 0 8 0V3\"/><path d=\"M10 13v3a4 4 0 0 0 8 0v-2\"/><circle cx=\"18\" cy=\"12\" r=\"2\"/>", "items": [["12 ноя", "Терапевт онлайн", "Рекомендации и больничный в чате"], ["02 мар", "ЛОР, очно", "Осмотр горла, назначения сохранены"], ["15 сен", "Стоматолог", "Кариес, лечение за один визит"]]}, {"id": "symp", "title": "Симптомы", "color": "#8ED8C7", "text": "#1E3A4C", "ic": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 10h8M8 13h5\"/>", "items": [["08 ноя", "Температура 37,8, слабость", "Куратор уточнил про кашель и горло"], ["09 ноя", "Болит горло", "Добавила фото, куратор передал врачу"], ["11 ноя", "Стало легче", "Температура в норме"]]}, {"id": "meds", "title": "Лекарства", "color": "#3B6E8F", "text": "#ffffff", "ic": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"6\" rx=\"3\" transform=\"rotate(-35 12 12)\"/><path d=\"M9.5 8.5l6 6\" />", "items": [["каждый день", "Витамин D", "Утром, курс два месяца"], ["при t выше 38", "Парацетамол", "По одной таблетке, не чаще раза в 6 часов"], ["5 дней", "Спрей для горла", "Три раза в день после еды"]]}, {"id": "spend", "title": "Траты", "color": "#DDF5EE", "text": "#1E3A4C", "ic": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 10h18M7 15h3\"/>", "items": [["12 ноя", "Приём ЛОР, очно", "2 300 ₽"], ["03 окт", "Анализы", "1 450 ₽"], ["ноя", "Лекарства", "680 ₽"], ["Итого за год", "Все траты на медицину", "4 430 ₽"]]}];
 const NS='http://www.w3.org/2000/svg';
-const frame=document.getElementById('shf'),inner=document.getElementById('shin'),ul=document.getElementById('shul'),panel=document.getElementById('shpanel');
+const cap=document.querySelector('.sh-cap'),frame=document.getElementById('shf'),inner=document.getElementById('shin'),ul=document.getElementById('shul'),panel=document.getElementById('shpanel');
 const plural=n=>n+(n%10===1&&n%100!==11?' запись':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?' записи':' записей'));
 let openIdx=-1,closing=-1,els=[],btns=[];
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -453,6 +457,7 @@ BOOKS.forEach((b,i)=>{
 function P(){return frame.clientWidth<640?{H:300,T:44,C:180,gap:3,og:10}:{H:340,T:52,C:250,gap:4,og:16}}
 function layout(p,open){let x=0;const slots=[];BOOKS.forEach((b,i)=>{const o=i===open;if(i>0)x+=(o||i-1===open)?p.og:p.gap;slots.push(x);x+=o?p.C:p.T});return{slots,w:x}}
 function render(){
+  if(!frame.clientWidth)return;
   const p=P(),L=layout(p,openIdx),mid=layout(p,Math.floor(BOOKS.length/2)-1).w;
   const fit=Math.min(1,(frame.clientWidth-8)/mid);
   frame.style.height=((p.H+64)*fit)+'px';
@@ -467,25 +472,27 @@ function render(){
     btns[i].setAttribute('aria-pressed',i===openIdx?'true':'false');
   });
 }
+let spread=false,st=0;
 function paint(){
-  if(openIdx<0){panel.innerHTML='';return}
   const b=BOOKS[openIdx];
   panel.innerHTML='<div class="sp" style="--bc:'+b.color+';--tc:'+b.text+'"><div class="leaf">'+esc(b.title)+'</div>'
-   +'<div class="pg pl"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b.ic+'</svg></span><h3>'+esc(b.title)+'</h3><p>'+plural(b.items.length)+' \u00b7 Аня, 20 лет</p><span class="tag" style="align-self:flex-start">Пример</span></div>'
-   +'<div class="pg pr"><ul class="tl">'+b.items.map(r=>'<li><time>'+esc(r[0])+'</time><div><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></li>').join('')+'</ul></div></div>'
-   +'<button class="back" type="button">← Закрыть книгу</button>';
-  panel.querySelector('.back').onclick=()=>setOpen(-1);
+   +'<div class="pg pl"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b.ic+'</svg></span><h3>'+esc(b.title)+'</h3><p>'+plural(b.items.length)+' \u00b7 Аня, 20 лет</p><span class="tag" style="align-self:flex-start">Пример</span>'
+   +'<div class="nav2"><button type="button" data-d="-1" aria-label="Предыдущая книга">←</button><button type="button" data-d="1" aria-label="Следующая книга">→</button><button type="button" data-d="0">К полке</button></div></div>'
+   +'<div class="pg pr"><ul class="tl">'+b.items.map(r=>'<li><time>'+esc(r[0])+'</time><div><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></li>').join('')+'</ul></div></div>';
+  panel.querySelectorAll('.nav2 button').forEach(x=>x.onclick=()=>{const d=+x.dataset.d;if(!d){closeSpread();return}openIdx=(openIdx+d+BOOKS.length)%BOOKS.length;paint()});
 }
+function showSpread(){spread=true;frame.classList.add('away');cap.style.display='none';st=setTimeout(()=>{frame.style.display='none';paint();panel.scrollIntoView({block:'nearest',behavior:'smooth'})},200)}
+function closeSpread(){clearTimeout(st);spread=false;panel.innerHTML='';frame.style.display='';cap.style.display='';openIdx=-1;closing=-1;render();requestAnimationFrame(()=>frame.classList.remove('away'))}
+document.addEventListener('keydown',e=>{if(spread){if(e.key==='Escape')closeSpread();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){openIdx=(openIdx+(e.key==='ArrowRight'?1:-1)+BOOKS.length)%BOOKS.length;paint()}}});
 let ct=0;
-function setOpen(i,fromUser){
+function setOpen(i){
   if(i===openIdx)return;
   closing=openIdx;clearTimeout(ct);ct=setTimeout(()=>{closing=-1;render()},650);
-  openIdx=i;render();paint();
+  openIdx=i;render();
+  if(i>=0){clearTimeout(st);st=setTimeout(showSpread,650)}
 }
 render();
 new ResizeObserver(render).observe(frame);
-let seen=false;
-if('IntersectionObserver' in window){new IntersectionObserver((en,ob)=>{if(!seen&&en[0].isIntersecting){seen=true;ob.disconnect();setTimeout(()=>{if(openIdx<0)setOpen(2)},500)}},{threshold:.5}).observe(frame)}
 }
 </script>
 </body>
