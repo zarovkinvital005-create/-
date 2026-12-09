@@ -128,9 +128,9 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-.bkx{max-width:1180px;margin:0 auto}
+.bkx{max-width:1180px;margin:0 auto}#book{padding-bottom:24px}#book+.band{padding-top:40px}
 .bkx .lead{margin-top:14px;color:var(--mute);font-size:18px;max-width:34em}
-.sh-frame{position:relative;width:100%;margin-top:24px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;clip-path:inset(0)}
+.sh-frame{position:relative;width:100%;margin-top:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;clip-path:inset(0)}
 .sh-in{position:absolute;top:50%;left:50%;width:0}
 .sh-ul{position:absolute;top:0;left:0;margin:0;padding:0;width:0;list-style:none;perspective:1600px;perspective-origin:0 50%}
 .b3{position:absolute;top:0;left:0;width:var(--t);height:var(--h);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1);z-index:1}
@@ -166,7 +166,7 @@ nav .links a:hover{color:var(--ink)}
 .b3.open .hit{width:var(--c)}
 .b3:has(.hit:focus-visible) .spine,.b3:has(.hit:focus-visible) .cover{outline:2px solid var(--blue);outline-offset:2px}
 .sh-cap{text-align:center;margin-top:6px;font-size:15px;color:var(--mute)}
-.sh-panel{max-width:760px;margin:18px auto 0;min-height:230px}
+.sh-panel{max-width:760px;margin:0 auto}
 .sh-panel .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sh-panel h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .sh-panel .tag{font-size:13px;font-weight:700;color:var(--mintD);background:var(--mintL);padding:5px 10px;border-radius:20px}
@@ -512,7 +512,7 @@ function render(){
   if(!frame.clientWidth)return;
   const p=P(),L=layout(p,openIdx),mid=layout(p,Math.floor(BOOKS.length/2)-1).w;
   const fit=Math.min(1,(frame.clientWidth-8)/mid);
-  frame.style.height=((p.H+64)*fit)+'px';
+  frame.style.height=((p.H+40)*fit)+'px';
   inner.style.height=p.H+'px';inner.style.marginTop=(-p.H/2)+'px';inner.style.transform='scale('+fit+')';
   ul.style.height=p.H+'px';
   ul.style.setProperty('--h',p.H+'px');ul.style.setProperty('--t',p.T+'px');ul.style.setProperty('--c',p.C+'px');
