@@ -195,45 +195,68 @@ nav .links a:hover{color:var(--ink)}
 </section>
 
 <style>
-.bk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.bk p.lead{margin-top:14px;color:var(--mute);font-size:18px;max-width:28em}
-.bk ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
-.bk li{display:flex;gap:12px;align-items:center;font-weight:600}
-.bk li i{flex:none;width:28px;height:28px;border-radius:9px;background:var(--mintL);display:grid;place-items:center}
-.mb{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(30,58,76,.12)}
-.mb .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.mb .who{display:flex;align-items:center;gap:12px}
-.mb .av{width:44px;height:44px;border-radius:50%;background:var(--mint);color:#fff;display:grid;place-items:center;font-weight:800}
-.mb .who b{display:block;font-size:17px}.mb .who div span{font-size:14px;color:var(--mute)}
-.mb .tag{font-size:13px;font-weight:700;color:var(--mintD);background:var(--mintL);padding:5px 10px;border-radius:20px}
-.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
-.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);align-items:start}
+.bkx{max-width:1180px;margin:0 auto}
+.bkx .lead{margin-top:14px;color:var(--mute);font-size:18px;max-width:34em}
+.sh-frame{position:relative;width:100%;margin-top:24px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;clip-path:inset(0)}
+.sh-in{position:absolute;top:50%;left:50%;width:0}
+.sh-ul{position:absolute;top:0;left:0;margin:0;padding:0;width:0;list-style:none;perspective:1600px;perspective-origin:0 50%}
+.b3{position:absolute;top:0;left:0;width:var(--t);height:var(--h);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1);z-index:1}
+.sh-ul.has-open .b3{transition-delay:.08s}
+.b3.open{z-index:3}.b3.closing{z-index:2}
+.b3 .p,.b3 .v,.b3 .pull,.b3 .turn{position:absolute;top:0;left:0;display:block;transform-style:preserve-3d}
+.b3 .p,.b3 .v{inset:0}.b3 .v{pointer-events:none}
+.b3 .pull{width:var(--t);height:var(--h);transform-origin:50% 100% 0;transition:transform .42s cubic-bezier(.16,1,.3,1)}
+.b3.closing:not(.open) .pull{transition-delay:.08s}
+.b3.open .pull{transform:translate3d(0,0,40px)}
+@media (hover:hover) and (pointer:fine){.b3:not(.open):hover .pull{transform:translate3d(0,-8px,10px) rotateX(-5deg)}}
+.b3 .turn{width:var(--t);height:var(--h);transform-origin:calc(var(--t) / 2) 50% calc(var(--c) / -2);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.b3.open .turn{transform:translate3d(var(--turn),0,var(--turn)) rotateY(-90deg);transition-delay:.08s}
+.spine,.cover{position:absolute;top:0;left:0;height:var(--h);background:var(--bc);color:var(--tc);overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.spine{width:var(--t);display:flex;flex-direction:column;align-items:center;border-radius:2px;padding:12px 0}
+.spine::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.28),rgba(255,255,255,.14) 28%,rgba(255,255,255,0) 55%,rgba(0,0,0,.22))}
+.spine::after{content:"";position:absolute;left:0;right:0;top:8px;bottom:8px;border-block:1px solid currentColor;opacity:.3}
+.spine .au{position:relative;writing-mode:vertical-rl;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.spine .ti{position:relative;margin-top:12px;writing-mode:vertical-rl;font-weight:700;font-size:15px;line-height:1;white-space:nowrap}
+.cover{opacity:0;transition:opacity .15s .4s;width:var(--c);transform-origin:0 50%;transform:translateX(var(--t)) rotateY(90deg);border-radius:2px 4px 4px 2px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.1) 3%,rgba(0,0,0,.12) 5%,rgba(0,0,0,0) 9%)}
+.cover>*{position:relative}
+.cover .ci{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.cover .ct{font-weight:800;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.cover .cn{font-size:13px;opacity:.8;margin-top:6px}
+.cover .cb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.sd{position:absolute;inset:0;background:#000;pointer-events:none;transition:opacity .5s cubic-bezier(.16,1,.3,1)}
+.spine{transition:opacity .2s .3s}.b3.open .spine{opacity:0}.b3.closing:not(.open) .spine{transition-delay:0s}.spine .sd{opacity:0}.b3.open .spine .sd{opacity:.5}
+.b3.open .cover,.b3.closing .cover{opacity:1}.b3.open .cover{transition-delay:.1s}.b3.closing:not(.open) .cover{transition-delay:.35s}.cover .sd{opacity:.5}.b3.open .cover .sd{opacity:0}
+.shd{position:absolute;left:0;top:calc(var(--h) - 12px);width:var(--c);height:28px;transform:translateZ(-2px) scaleX(.6);opacity:0;background:radial-gradient(closest-side,rgba(0,0,0,.42),rgba(0,0,0,0));transition:opacity .42s,transform .42s;pointer-events:none}
+.b3.open .shd{opacity:1;transform:translateZ(-2px) scaleX(1)}
+.hit{position:absolute;top:0;left:0;width:var(--t);height:var(--h);margin:0;padding:0;border:0;background:transparent;cursor:pointer;outline:none}
+.b3.open .hit{width:var(--c)}
+.b3:has(.hit:focus-visible) .spine,.b3:has(.hit:focus-visible) .cover{outline:2px solid var(--blue);outline-offset:2px}
+.sh-cap{text-align:center;margin-top:6px;font-size:15px;color:var(--mute)}
+.sh-panel{max-width:760px;margin:18px auto 0;min-height:230px}
+.sh-panel .ph{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sh-panel h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.sh-panel .tag{font-size:13px;font-weight:700;color:var(--mintD);background:var(--mintL);padding:5px 10px;border-radius:20px}
+.tl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);align-items:start}
 .tl time{font-weight:800;color:var(--mint);font-size:15px;line-height:1.3}
 .tl b{display:block;font-size:16px}.tl span{font-size:14px;color:var(--mute)}
-.mb .ex{margin-top:14px;font-size:13px;color:var(--mute)}
-@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}
+.sh-panel .in{animation:shin .35s cubic-bezier(.16,1,.3,1)}
+@keyframes shin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .b3 .turn,.b3.open .turn{transform:none}
+  .cover{transform:none}
+  .b3.open .spine{opacity:0}
+  .sh-panel .in{animation:none}
+}
 </style>
 <section class="band" id="book">
-  <div class="wrap bk">
-    <div>
-      <h2>Личная медкнижка</h2>
-      <p class="lead">Вся история здоровья в одном месте. Не нужно вспоминать и пересказывать врачу, что было раньше.</p>
-      <ul>
-        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Все приёмы и рекомендации врачей</li>
-        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Анализы с расшифровкой от куратора</li>
-        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Лекарства и назначения под рукой</li>
-        <li><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2FB89A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></i>Любой врач видит историю и не начинает с нуля</li>
-      </ul>
-    </div>
-    <div class="mb" aria-label="Пример медкнижки">
-      <div class="top"><div class="who"><span class="av">А</span><div><b>Аня, 20 лет</b><span>Моя медкнижка</span></div></div><span class="tag">Пример</span></div>
-      <ul class="tl">
-        <li><time>12 ноя</time><div><b>Терапевт онлайн</b><span>Простуда. Рекомендации и больничный в чате</span></div></li>
-        <li><time>03 окт</time><div><b>Общий анализ крови</b><span>Всё в норме. Куратор расшифровал за минуту</span></div></li>
-        <li><time>15 сен</time><div><b>Лекарства</b><span>Что и когда принимать, напомнит куратор</span></div></li>
-      </ul>
-      <p class="ex">Так будет выглядеть твоя медкнижка в личном кабинете</p>
-    </div>
+  <div class="bkx">
+    <h2>Личная медкнижка</h2>
+    <p class="lead">Вся история здоровья на одной полке. Не нужно вспоминать и пересказывать врачу, что было раньше.</p>
+    <div class="sh-frame" id="shf"><div class="sh-in" id="shin"><ul class="sh-ul" id="shul" aria-label="Медкнижка"></ul></div></div>
+    <p class="sh-cap">Нажми на книгу, чтобы открыть. Стрелки листают полку.</p>
+    <div class="sh-panel" id="shpanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -381,6 +404,69 @@ const d=document.getElementById('cab');
 document.getElementById('cabopen').addEventListener('click',()=>{if(d.showModal)d.showModal();else d.setAttribute('open','')});
 document.getElementById('cabclose').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
+}
+</script>
+<script>
+{
+const BOOKS=[{"id": "tests", "title": "Анализы", "color": "#2FB89A", "text": "#ffffff", "ic": "<path d=\"M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3\"/>", "items": [["03 окт", "Общий анализ крови", "Всё в норме. Куратор расшифровал за минуту"], ["18 мар", "Витамин D", "Чуть ниже нормы, врач назначил курс"], ["10 янв", "Ферритин", "В норме"]]}, {"id": "ill", "title": "Болезни", "color": "#1E3A4C", "text": "#ffffff", "ic": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>", "items": [["ноя 2026", "ОРВИ", "5 дней, лечилась дома по рекомендациям врача"], ["фев 2026", "Ангина", "Антибиотик по назначению терапевта"], ["сен 2025", "Бронхит", "Контрольный приём через две недели"]]}, {"id": "visits", "title": "Приёмы", "color": "#4FA3D1", "text": "#ffffff", "ic": "<path d=\"M6 3v6a4 4 0 0 0 8 0V3\"/><path d=\"M10 13v3a4 4 0 0 0 8 0v-2\"/><circle cx=\"18\" cy=\"12\" r=\"2\"/>", "items": [["12 ноя", "Терапевт онлайн", "Рекомендации и больничный в чате"], ["02 мар", "ЛОР, очно", "Осмотр горла, назначения сохранены"], ["15 сен", "Стоматолог", "Кариес, лечение за один визит"]]}, {"id": "symp", "title": "Симптомы", "color": "#8ED8C7", "text": "#1E3A4C", "ic": "<path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 10h8M8 13h5\"/>", "items": [["08 ноя", "Температура 37,8, слабость", "Куратор уточнил про кашель и горло"], ["09 ноя", "Болит горло", "Добавила фото, куратор передал врачу"], ["11 ноя", "Стало легче", "Температура в норме"]]}, {"id": "meds", "title": "Лекарства", "color": "#3B6E8F", "text": "#ffffff", "ic": "<rect x=\"3\" y=\"9\" width=\"18\" height=\"6\" rx=\"3\" transform=\"rotate(-35 12 12)\"/><path d=\"M9.5 8.5l6 6\" />", "items": [["каждый день", "Витамин D", "Утром, курс два месяца"], ["при t выше 38", "Парацетамол", "По одной таблетке, не чаще раза в 6 часов"], ["5 дней", "Спрей для горла", "Три раза в день после еды"]]}, {"id": "spend", "title": "Траты", "color": "#DDF5EE", "text": "#1E3A4C", "ic": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 10h18M7 15h3\"/>", "items": [["12 ноя", "Приём ЛОР, очно", "2 300 ₽"], ["03 окт", "Анализы", "1 450 ₽"], ["ноя", "Лекарства", "680 ₽"], ["Итого за год", "Все траты на медицину", "4 430 ₽"]]}];
+const NS='http://www.w3.org/2000/svg';
+const frame=document.getElementById('shf'),inner=document.getElementById('shin'),ul=document.getElementById('shul'),panel=document.getElementById('shpanel');
+const plural=n=>n+(n%10===1&&n%100!==11?' запись':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?' записи':' записей'));
+let openIdx=-1,closing=-1,els=[],btns=[];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+BOOKS.forEach((b,i)=>{
+  const li=document.createElement('li');li.className='b3';
+  li.style.setProperty('--bc',b.color);li.style.setProperty('--tc',b.text);
+  li.innerHTML='<span class="p"><span class="v"><span class="pull"><span class="shd"></span><span class="turn">'
+   +'<span class="spine"><span class="au">VitalHealth</span><span class="ti">'+esc(b.title)+'</span><span class="sd"></span></span>'
+   +'<span class="cover"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+b.ic+'</svg></span>'
+   +'<span><span class="ct" style="display:block">'+esc(b.title)+'</span><span class="cn" style="display:block">'+plural(b.items.length)+'</span></span>'
+   +'<span class="cb">Аня, 20 лет</span><span class="sd"></span></span>'
+   +'</span></span></span><button class="hit" type="button" aria-pressed="false" aria-label="'+esc(b.title)+'"></button></span>';
+  const btn=li.querySelector('.hit');btns.push(btn);
+  btn.addEventListener('click',()=>setOpen(openIdx===i?-1:i,true));
+  btn.addEventListener('keydown',e=>{
+    let n=i;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')n=i+1;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=i-1;
+    else if(e.key==='Home')n=0;else if(e.key==='End')n=BOOKS.length-1;
+    else if(e.key==='Escape'&&openIdx>=0){e.preventDefault();setOpen(-1);return}else return;
+    e.preventDefault();n=Math.max(0,Math.min(BOOKS.length-1,n));btns[n].focus();if(openIdx>=0)setOpen(n);
+  });
+  ul.appendChild(li);els.push(li);
+});
+function P(){return frame.clientWidth<640?{H:300,T:44,C:180,gap:3,og:10}:{H:340,T:52,C:250,gap:4,og:16}}
+function layout(p,open){let x=0;const slots=[];BOOKS.forEach((b,i)=>{const o=i===open;if(i>0)x+=(o||i-1===open)?p.og:p.gap;slots.push(x);x+=o?p.C:p.T});return{slots,w:x}}
+function render(){
+  const p=P(),L=layout(p,openIdx),mid=layout(p,Math.floor(BOOKS.length/2)-1).w;
+  const fit=Math.min(1,(frame.clientWidth-8)/mid);
+  frame.style.height=((p.H+64)*fit)+'px';
+  inner.style.height=p.H+'px';inner.style.marginTop=(-p.H/2)+'px';inner.style.transform='scale('+fit+')';
+  ul.style.height=p.H+'px';
+  ul.style.setProperty('--h',p.H+'px');ul.style.setProperty('--t',p.T+'px');ul.style.setProperty('--c',p.C+'px');
+  ul.style.setProperty('--turn',((p.C-p.T)/2)+'px');
+  ul.classList.toggle('has-open',openIdx>=0);
+  els.forEach((li,i)=>{
+    li.style.transform='translateX('+(-L.w/2+L.slots[i])+'px)';
+    li.classList.toggle('open',i===openIdx);li.classList.toggle('closing',i===closing&&i!==openIdx);
+    btns[i].setAttribute('aria-pressed',i===openIdx?'true':'false');
+  });
+}
+function paint(){
+  if(openIdx<0){panel.innerHTML='';return}
+  const b=BOOKS[openIdx];
+  panel.innerHTML='<div class="in"><div class="ph"><h3>'+esc(b.title)+'</h3><span class="tag">Пример</span></div><ul class="tl">'
+   +b.items.map(r=>'<li><time>'+esc(r[0])+'</time><div><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></li>').join('')+'</ul></div>';
+}
+let ct=0;
+function setOpen(i,fromUser){
+  if(i===openIdx)return;
+  closing=openIdx;clearTimeout(ct);ct=setTimeout(()=>{closing=-1;render()},650);
+  openIdx=i;render();paint();
+}
+render();
+new ResizeObserver(render).observe(frame);
+let seen=false;
+if('IntersectionObserver' in window){new IntersectionObserver((en,ob)=>{if(!seen&&en[0].isIntersecting){seen=true;ob.disconnect();setTimeout(()=>{if(openIdx<0)setOpen(2)},500)}},{threshold:.5}).observe(frame)}
 }
 </script>
 </body>
